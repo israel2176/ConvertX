@@ -24,6 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize PDF compress
     initPdfCompress();
 
+    // Initialize the upload-then-pick-a-tool workbench (after the tools,
+    // so their own listeners are already in place)
+    initWorkbench();
+
     // Update stats display
     if (typeof updateStatsDisplay === 'function') {
         updateStatsDisplay();
