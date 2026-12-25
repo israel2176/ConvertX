@@ -235,52 +235,7 @@ function closeDownloadModal() {
     }
 }
 
-// ============================================
-// THEME
-// ============================================
-
-const THEME_KEY = 'convertx_theme';
-
-/**
- * Initialize the light / dark theme toggle.
- * The initial theme is resolved inline in <head> to avoid a flash.
- */
-function initThemeToggle() {
-    const root = document.documentElement;
-    const toggle = document.getElementById('theme-toggle');
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-    const hasSavedTheme = () => {
-        try {
-            return localStorage.getItem(THEME_KEY) !== null;
-        } catch (e) {
-            return false;
-        }
-    };
-
-    if (toggle) {
-        toggle.addEventListener('click', () => {
-            const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-            root.dataset.theme = next;
-            try {
-                localStorage.setItem(THEME_KEY, next);
-            } catch (e) {
-                console.error('Error saving theme:', e);
-            }
-        });
-    }
-
-    // Follow the system setting until the user picks a theme explicitly
-    media.addEventListener('change', (e) => {
-        if (!hasSavedTheme()) {
-            root.dataset.theme = e.matches ? 'dark' : 'light';
-        }
-    });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
-    initThemeToggle();
-
     // Native <dialog> handles Escape and focus; this covers a click on the
     // backdrop in browsers without the closedby attribute.
     const modal = document.getElementById('download-modal');

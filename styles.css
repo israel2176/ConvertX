@@ -1,6 +1,6 @@
 /* ============================================
    ConvertX — 2027 interface
-   OKLCH tokens · light-dark() · container queries
+   One dark theme · OKLCH tokens · container queries
    native <dialog> · view transitions · logical properties
    ============================================ */
 
@@ -28,41 +28,42 @@
 /* ---------- tokens ---------- */
 @layer tokens {
     :root {
-        color-scheme: light dark;
+        color-scheme: dark;
 
         /* One brand hue drives the whole palette */
         --hue: 268;
 
-        --bg: light-dark(oklch(98.4% 0.005 var(--hue)), oklch(14.5% 0.012 var(--hue)));
-        --surface: light-dark(oklch(100% 0 0), oklch(18.5% 0.014 var(--hue)));
-        --surface-2: light-dark(oklch(96.2% 0.007 var(--hue)), oklch(22.5% 0.016 var(--hue)));
-        --surface-3: light-dark(oklch(93% 0.01 var(--hue)), oklch(27% 0.02 var(--hue)));
-        --line: light-dark(oklch(90% 0.01 var(--hue)), oklch(29% 0.018 var(--hue)));
-        --line-strong: light-dark(oklch(78% 0.02 var(--hue)), oklch(42% 0.03 var(--hue)));
+        --bg: oklch(14.5% 0.012 var(--hue));
+        --surface: oklch(18.5% 0.014 var(--hue));
+        --surface-2: oklch(22.5% 0.016 var(--hue));
+        --surface-3: oklch(27% 0.02 var(--hue));
+        --line: oklch(29% 0.018 var(--hue));
+        --line-strong: oklch(42% 0.03 var(--hue));
 
-        --text: light-dark(oklch(21% 0.02 var(--hue)), oklch(96% 0.006 var(--hue)));
-        --text-muted: light-dark(oklch(44% 0.02 var(--hue)), oklch(76% 0.015 var(--hue)));
-        --text-dim: light-dark(oklch(52% 0.018 var(--hue)), oklch(66% 0.015 var(--hue)));
+        --text: oklch(96% 0.006 var(--hue));
+        --text-muted: oklch(76% 0.015 var(--hue));
+        --text-dim: oklch(66% 0.015 var(--hue));
 
-        --accent: light-dark(oklch(49% 0.24 var(--hue)), oklch(74% 0.16 var(--hue)));
-        --accent-hover: light-dark(oklch(43% 0.24 var(--hue)), oklch(80% 0.14 var(--hue)));
-        --on-accent: light-dark(oklch(99% 0 0), oklch(17% 0.04 var(--hue)));
+        --accent: oklch(74% 0.16 var(--hue));
+        --accent-hover: oklch(80% 0.14 var(--hue));
+        --on-accent: oklch(17% 0.04 var(--hue));
         --accent-soft: color-mix(in oklch, var(--accent) 11%, transparent);
         --accent-line: color-mix(in oklch, var(--accent) 38%, transparent);
 
-        --success: light-dark(oklch(47% 0.13 158), oklch(78% 0.16 158));
-        --on-success: light-dark(oklch(99% 0 0), oklch(18% 0.04 158));
+        --success: oklch(78% 0.16 158);
+        --on-success: oklch(18% 0.04 158);
         --success-soft: color-mix(in oklch, var(--success) 11%, transparent);
-        --danger: light-dark(oklch(50% 0.2 27), oklch(74% 0.16 27));
+        --danger: oklch(74% 0.16 27);
         --danger-soft: color-mix(in oklch, var(--danger) 11%, transparent);
 
         --focus: var(--accent);
         --focus-ring: 2px solid var(--focus);
 
-        --shadow-1: 0 1px 2px light-dark(oklch(20% 0.02 var(--hue) / 0.06), oklch(0% 0 0 / 0.4));
+        --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.4);
         --shadow-2:
-            0 1px 2px light-dark(oklch(20% 0.02 var(--hue) / 0.05), oklch(0% 0 0 / 0.35)),
-            0 12px 32px -8px light-dark(oklch(20% 0.05 var(--hue) / 0.12), oklch(0% 0 0 / 0.5));
+            inset 0 1px 0 oklch(100% 0 0 / 0.06),
+            0 1px 2px oklch(0% 0 0 / 0.35),
+            0 12px 32px -8px oklch(0% 0 0 / 0.5);
 
         --radius-s: 10px;
         --radius-m: 14px;
@@ -78,8 +79,6 @@
         --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    :root[data-theme="light"] { color-scheme: light; }
-    :root[data-theme="dark"] { color-scheme: dark; }
 }
 
 /* ---------- base ---------- */
@@ -222,28 +221,6 @@
         background: var(--success);
         box-shadow: 0 0 0 3px var(--success-soft);
     }
-
-    .icon-btn {
-        display: grid;
-        place-items: center;
-        inline-size: 40px;
-        block-size: 40px;
-        border-radius: var(--radius-s);
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--text-muted);
-        transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1);
-    }
-
-    .icon-btn:hover {
-        background: var(--surface-2);
-        color: var(--text);
-        border-color: var(--line-strong);
-    }
-
-    .theme-toggle .icon-sun { display: none; }
-    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-    :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
     /* Hero */
     .header {
