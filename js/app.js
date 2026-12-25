@@ -9,8 +9,9 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
  * Initialize the application when DOM is ready
  */
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize tabs
-    initTabs();
+    // Initialize view routing and the home screen inbox
+    initRouter();
+    initInbox();
 
     // Initialize media converter
     initMediaConverter();
