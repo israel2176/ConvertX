@@ -1,6 +1,6 @@
 /* ============================================
    ConvertX — 2027 interface
-   One dark theme · OKLCH tokens · container queries
+   One light theme · OKLCH tokens · container queries
    native <dialog> · view transitions · logical properties
    ============================================ */
 
@@ -28,42 +28,41 @@
 /* ---------- tokens ---------- */
 @layer tokens {
     :root {
-        color-scheme: dark;
+        color-scheme: light;
 
         /* One brand hue drives the whole palette */
         --hue: 268;
 
-        --bg: oklch(14.5% 0.012 var(--hue));
-        --surface: oklch(18.5% 0.014 var(--hue));
-        --surface-2: oklch(22.5% 0.016 var(--hue));
-        --surface-3: oklch(27% 0.02 var(--hue));
-        --line: oklch(29% 0.018 var(--hue));
-        --line-strong: oklch(42% 0.03 var(--hue));
+        --bg: oklch(98.4% 0.005 var(--hue));
+        --surface: oklch(100% 0 0);
+        --surface-2: oklch(96.2% 0.007 var(--hue));
+        --surface-3: oklch(93% 0.01 var(--hue));
+        --line: oklch(90% 0.01 var(--hue));
+        --line-strong: oklch(78% 0.02 var(--hue));
 
-        --text: oklch(96% 0.006 var(--hue));
-        --text-muted: oklch(76% 0.015 var(--hue));
-        --text-dim: oklch(66% 0.015 var(--hue));
+        --text: oklch(21% 0.02 var(--hue));
+        --text-muted: oklch(44% 0.02 var(--hue));
+        --text-dim: oklch(52% 0.018 var(--hue));
 
-        --accent: oklch(74% 0.16 var(--hue));
-        --accent-hover: oklch(80% 0.14 var(--hue));
-        --on-accent: oklch(17% 0.04 var(--hue));
+        --accent: oklch(49% 0.24 var(--hue));
+        --accent-hover: oklch(43% 0.24 var(--hue));
+        --on-accent: oklch(99% 0 0);
         --accent-soft: color-mix(in oklch, var(--accent) 11%, transparent);
         --accent-line: color-mix(in oklch, var(--accent) 38%, transparent);
 
-        --success: oklch(78% 0.16 158);
-        --on-success: oklch(18% 0.04 158);
+        --success: oklch(47% 0.13 158);
+        --on-success: oklch(99% 0 0);
         --success-soft: color-mix(in oklch, var(--success) 11%, transparent);
-        --danger: oklch(74% 0.16 27);
+        --danger: oklch(50% 0.2 27);
         --danger-soft: color-mix(in oklch, var(--danger) 11%, transparent);
 
         --focus: var(--accent);
         --focus-ring: 2px solid var(--focus);
 
-        --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.4);
+        --shadow-1: 0 1px 2px oklch(20% 0.02 var(--hue) / 0.06);
         --shadow-2:
-            inset 0 1px 0 oklch(100% 0 0 / 0.06),
-            0 1px 2px oklch(0% 0 0 / 0.35),
-            0 12px 32px -8px oklch(0% 0 0 / 0.5);
+            0 1px 2px oklch(20% 0.02 var(--hue) / 0.05),
+            0 12px 32px -8px oklch(20% 0.05 var(--hue) / 0.12);
 
         --radius-s: 10px;
         --radius-m: 14px;
