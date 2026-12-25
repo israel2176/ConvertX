@@ -23,117 +23,48 @@
 
     <header class="topbar">
         <div class="topbar-inner">
-            <a class="brand" href="#home" aria-label="ConvertX - דף הבית">
+            <a class="brand" href="./" aria-label="ConvertX - דף הבית">
                 <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 10h-6z"/></svg></span>
                 <span>ConvertX</span>
             </a>
-            <nav class="toolnav" aria-label="כלים">
-                <a href="#media" data-nav="media">המרת מדיה</a>
-                <a href="#trim" data-nav="trim">חיתוך מדיה</a>
-                <a href="#img-to-pdf" data-nav="img-to-pdf">תמונות ל-PDF</a>
-                <a href="#pdf-to-img" data-nav="pdf-to-img">PDF לתמונות</a>
-                <a href="#pdf-compress" data-nav="pdf-compress">דחיסת PDF</a>
-            </nav>
             <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>הקבצים נשארים במכשיר</span></span>
         </div>
     </header>
 
     <main id="main">
-        <section class="view home-view active" id="view-home" data-view="home" aria-labelledby="title-home">
-            <div class="hero">
-                <div class="hero-copy">
-                    <p class="eyebrow">וידאו · אודיו · PDF · תמונות</p>
-                    <h1 id="title-home" tabindex="-1">שחררו קובץ.<br><em>אנחנו נבין מה לעשות איתו.</em></h1>
-                    <p class="subtitle">המרה, חיתוך ודחיסה ישירות בדפדפן. שום קובץ לא נשלח לשרת, ואין הרשמה.</p>
-                </div>
+        <div class="intro">
+            <h1>כל הכלים במסך אחד</h1>
+            <p class="subtitle">גוררים קובץ לכלי הרצוי, בוחרים הגדרות ומורידים. הכל מעובד בדפדפן, בלי העלאה לשרת.</p>
+        </div>
 
-                <div class="inbox" id="inbox">
-                    <div class="inbox-idle" id="inbox-idle">
-                        <div class="inbox-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></div>
-                        <p class="inbox-title">גררו לכאן כל קובץ</p>
-                        <p class="inbox-hint">נזהה את הסוג ונציע את הכלים המתאימים</p>
-                        <button class="btn btn-primary inbox-browse" id="inbox-browse" type="button">בחירת קובץ מהמכשיר</button>
-                        <p class="inbox-error" id="inbox-error" role="alert"></p>
-                    </div>
-                    <div class="inbox-choice" id="inbox-choice" hidden>
-                        <div class="inbox-file">
-                            <span class="inbox-file-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
-                            <span class="inbox-file-meta">
-                                <span class="inbox-file-name" id="inbox-file-name"></span>
-                                <span class="inbox-file-size" id="inbox-file-size"></span>
-                            </span>
-                        </div>
-                        <p class="inbox-question" id="inbox-question" tabindex="-1">מה עושים עם הקובץ?</p>
-                        <div class="inbox-actions" id="inbox-actions"></div>
-                        <button class="btn-text" id="inbox-cancel" type="button">ביטול ובחירת קובץ אחר</button>
-                    </div>
-                    <input type="file" class="file-input" id="inbox-input" multiple accept=".mp3,.mp4,.wav,.webm,.ogg,.m4a,.avi,.mkv,.mov,.pdf,image/*">
-                </div>
-            </div>
+        <nav class="jump" aria-label="קפיצה לכלי">
+            <a href="#tool-media">המרת מדיה</a>
+            <a href="#tool-trim">חיתוך מדיה</a>
+            <a href="#tool-img-to-pdf">תמונות ל-PDF</a>
+            <a href="#tool-pdf-to-img">PDF לתמונות</a>
+            <a href="#tool-pdf-compress">דחיסת PDF</a>
+        </nav>
 
-            <h2 class="section-title">או ישר לכלי</h2>
-            <div class="tool-grid">
-                <a class="tool-card" href="#media" data-tool="media">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>
-                    <span class="tool-card-title">המרת מדיה</span>
-                    <span class="tool-card-desc">המרת וידאו ואודיו בין פורמטים, עם שליטה באיכות וברזולוציה.</span>
-                    <span class="tool-card-formats">MP3 · MP4 · WAV · WebM · OGG · M4A · AVI</span>
-                    <span class="tool-card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-                </a>
-                <a class="tool-card" href="#trim" data-tool="trim">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
-                    <span class="tool-card-title">חיתוך מדיה</span>
-                    <span class="tool-card-desc">שמירת קטע מדויק מתוך קובץ וידאו או אודיו.</span>
-                    <span class="tool-card-formats">וידאו · אודיו</span>
-                    <span class="tool-card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-                </a>
-                <a class="tool-card" href="#img-to-pdf" data-tool="img-to-pdf">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
-                    <span class="tool-card-title">תמונות ל-PDF</span>
-                    <span class="tool-card-desc">איחוד כמה תמונות למסמך PDF אחד.</span>
-                    <span class="tool-card-formats">JPG · PNG · WebP</span>
-                    <span class="tool-card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-                </a>
-                <a class="tool-card" href="#pdf-to-img" data-tool="pdf-to-img">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
-                    <span class="tool-card-title">PDF לתמונות</span>
-                    <span class="tool-card-desc">כל עמוד הופך לתמונת PNG או JPG.</span>
-                    <span class="tool-card-formats">PNG · JPG</span>
-                    <span class="tool-card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-                </a>
-                <a class="tool-card" href="#pdf-compress" data-tool="pdf-compress">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span>
-                    <span class="tool-card-title">דחיסת PDF</span>
-                    <span class="tool-card-desc">הקטנת נפח הקובץ עם שליטה באיכות.</span>
-                    <span class="tool-card-formats">PDF</span>
-                    <span class="tool-card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-                </a>
-            </div>
-        </section>
-
-        <section class="view tool-view" id="view-media" data-view="media" aria-labelledby="title-media">
-            <div class="tool-head">
-                <a class="back" href="#home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>כל הכלים</span></a>
-                <div class="tool-heading">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>
+        <div class="tools">
+            <section class="tool" id="tool-media" aria-labelledby="title-media">
+                <header class="tool-head">
+                    <span class="tool-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>
                     <div>
-                        <h2 id="title-media" tabindex="-1">המרת מדיה</h2>
-                        <p>המרת וידאו ואודיו בין פורמטים, עם שליטה באיכות וברזולוציה.</p>
+                        <h2 id="title-media">המרת מדיה</h2>
+                        <p>המרה בין פורמטים של וידאו ואודיו.</p>
                     </div>
-                </div>
-            </div>
+                </header>
             <div id="ffmpeg-status" class="ffmpeg-loading" role="status">
                 <div class="loading-spinner"></div>
                 <p>טוען את מנוע ההמרה...</p>
                 <p>הדף עשוי להתרענן פעם אחת</p>
             </div>
             <div id="media-converter" style="display: none;">
-                <div class="workspace">
-                    <div class="stage">
+                <div class="tool-body">
                     <div class="drop-zone" id="media-drop">
                         <div class="drop-zone-content" id="media-drop-content">
                             <div class="drop-zone-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></div>
-                            <div class="drop-zone-text">גרור קובץ וידאו או אודיו לכאן</div>
+                            <div class="drop-zone-text">גרור וידאו או אודיו</div>
                             <div class="drop-zone-hint">MP3, MP4, WAV, WebM, OGG, M4A</div>
                             <button class="drop-zone-browse" type="button">בחירת קובץ</button>
                         </div>
@@ -150,8 +81,6 @@
                         </div>
                         <input type="file" class="file-input" id="media-input" accept=".mp3,.mp4,.wav,.webm,.ogg,.m4a,.avi,.mkv,.mov">
                     </div>
-                    </div>
-                    <aside class="side" aria-label="הגדרות">
                         <div class="options">
                         <div class="option-group">
                             <label for="media-format">פורמט יעד</label>
@@ -201,34 +130,28 @@
                         </div>
                         <button class="btn btn-primary" id="media-convert-btn" type="button" disabled>המר קובץ</button>
                         <div class="result" id="media-result" role="status" aria-live="polite"></div>
-                    </aside>
                 </div>
             </div>
-        </section>
-
-        <section class="view tool-view" id="view-trim" data-view="trim" aria-labelledby="title-trim">
-            <div class="tool-head">
-                <a class="back" href="#home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>כל הכלים</span></a>
-                <div class="tool-heading">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
+            </section>
+            <section class="tool" id="tool-trim" aria-labelledby="title-trim">
+                <header class="tool-head">
+                    <span class="tool-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
                     <div>
-                        <h2 id="title-trim" tabindex="-1">חיתוך מדיה</h2>
-                        <p>שמירת קטע מדויק מתוך קובץ וידאו או אודיו.</p>
+                        <h2 id="title-trim">חיתוך מדיה</h2>
+                        <p>שמירת קטע מתוך וידאו או אודיו.</p>
                     </div>
-                </div>
-            </div>
+                </header>
             <div id="trim-ffmpeg-status" class="ffmpeg-loading" role="status">
                 <div class="loading-spinner"></div>
                 <p>טוען את מנוע החיתוך...</p>
             </div>
             <div id="trim-converter" style="display: none;">
-                <div class="workspace">
-                    <div class="stage">
+                <div class="tool-body">
                     <div class="drop-zone" id="trim-drop">
                         <div class="drop-zone-content" id="trim-drop-content">
                             <div class="drop-zone-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div>
-                            <div class="drop-zone-text">גרור קובץ וידאו או אודיו לכאן</div>
-                            <div class="drop-zone-hint">בחר את הקטע שברצונך לשמור</div>
+                            <div class="drop-zone-text">גרור וידאו או אודיו</div>
+                            <div class="drop-zone-hint">MP3, MP4, WAV, WebM ועוד</div>
                             <button class="drop-zone-browse" type="button">בחירת קובץ</button>
                         </div>
                         <div class="file-preview" id="trim-preview" style="display: none;">
@@ -245,8 +168,6 @@
                         </div>
                         <input type="file" class="file-input" id="trim-input" accept=".mp3,.mp4,.wav,.webm,.ogg,.m4a,.avi,.mkv,.mov">
                     </div>
-                    </div>
-                    <aside class="side" aria-label="הגדרות">
                         <div class="trim-controls" id="trim-controls">
                             <div class="trim-time-inputs">
                                 <div class="trim-time-group">
@@ -269,43 +190,35 @@
                                 <span id="trim-result-duration">--:--</span>
                             </div>
                         </div>
-                        <p class="side-note" id="trim-empty-note">אחרי בחירת קובץ יופיעו כאן שדות ההתחלה והסיום.</p>
+                        <p class="side-note" id="trim-empty-note">שדות ההתחלה והסיום יופיעו אחרי בחירת קובץ.</p>
                         <div class="progress-container" id="trim-progress">
                             <div class="progress-bar"><div class="progress-fill" id="trim-progress-fill"></div></div>
                             <div class="progress-text" id="trim-progress-text" role="status" aria-live="polite">מעבד...</div>
                         </div>
                         <button class="btn btn-primary" id="trim-btn" type="button" disabled>חתוך קובץ</button>
                         <div class="result" id="trim-result" role="status" aria-live="polite"></div>
-                    </aside>
                 </div>
             </div>
-        </section>
-
-        <section class="view tool-view" id="view-img-to-pdf" data-view="img-to-pdf" aria-labelledby="title-img-to-pdf">
-            <div class="tool-head">
-                <a class="back" href="#home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>כל הכלים</span></a>
-                <div class="tool-heading">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+            </section>
+            <section class="tool" id="tool-img-to-pdf" aria-labelledby="title-img-to-pdf">
+                <header class="tool-head">
+                    <span class="tool-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
                     <div>
-                        <h2 id="title-img-to-pdf" tabindex="-1">תמונות ל-PDF</h2>
-                        <p>איחוד כמה תמונות למסמך PDF אחד.</p>
+                        <h2 id="title-img-to-pdf">תמונות ל-PDF</h2>
+                        <p>כמה תמונות למסמך PDF אחד.</p>
                     </div>
-                </div>
-            </div>
-            <div class="workspace">
-                    <div class="stage">
+                </header>
+            <div class="tool-body">
                     <div class="drop-zone" id="img-drop">
                         <div class="drop-zone-content" id="img-drop-content">
                             <div class="drop-zone-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
-                            <div class="drop-zone-text">גרור תמונות לכאן</div>
+                            <div class="drop-zone-text">גרור תמונות</div>
                             <div class="drop-zone-hint">ניתן לבחור מספר תמונות</div>
                             <button class="drop-zone-browse" type="button">בחירת תמונות</button>
                         </div>
                         <input type="file" class="file-input" id="img-input" accept="image/*" multiple>
                     </div>
                     <div class="image-preview-grid" id="img-preview-grid"></div>
-                    </div>
-                    <aside class="side" aria-label="הגדרות">
                         <div class="options">
                         <div class="option-group">
                             <label for="pdf-page-size">גודל עמוד</label>
@@ -335,28 +248,22 @@
                         </div>
                         <button class="btn btn-primary" id="img-to-pdf-btn" type="button" disabled>צור PDF</button>
                         <div class="result" id="img-pdf-result" role="status" aria-live="polite"></div>
-                    </aside>
                 </div>
-        </section>
-
-        <section class="view tool-view" id="view-pdf-to-img" data-view="pdf-to-img" aria-labelledby="title-pdf-to-img">
-            <div class="tool-head">
-                <a class="back" href="#home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>כל הכלים</span></a>
-                <div class="tool-heading">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
+            </section>
+            <section class="tool" id="tool-pdf-to-img" aria-labelledby="title-pdf-to-img">
+                <header class="tool-head">
+                    <span class="tool-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
                     <div>
-                        <h2 id="title-pdf-to-img" tabindex="-1">PDF לתמונות</h2>
-                        <p>כל עמוד הופך לתמונת PNG או JPG.</p>
+                        <h2 id="title-pdf-to-img">PDF לתמונות</h2>
+                        <p>כל עמוד לתמונת PNG או JPG.</p>
                     </div>
-                </div>
-            </div>
-            <div class="workspace">
-                    <div class="stage">
+                </header>
+            <div class="tool-body">
                     <div class="drop-zone" id="pdf-img-drop">
                         <div class="drop-zone-content" id="pdf-img-drop-content">
                             <div class="drop-zone-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></div>
-                            <div class="drop-zone-text">גרור קובץ PDF לכאן</div>
-                            <div class="drop-zone-hint">להמרה לתמונות PNG / JPG</div>
+                            <div class="drop-zone-text">גרור קובץ PDF</div>
+                            <div class="drop-zone-hint">עמודים בודדים או כל המסמך</div>
                             <button class="drop-zone-browse" type="button">בחירת קובץ</button>
                         </div>
                         <div class="file-preview" id="pdf-img-preview" style="display: none;">
@@ -370,8 +277,6 @@
                         </div>
                         <input type="file" class="file-input" id="pdf-img-input" accept=".pdf">
                     </div>
-                    </div>
-                    <aside class="side" aria-label="הגדרות">
                         <div class="options">
                         <div class="option-group">
                             <label for="img-output-format">פורמט תמונה</label>
@@ -409,28 +314,22 @@
                         </div>
                         <button class="btn btn-primary" id="pdf-to-img-btn" type="button" disabled>המר לתמונות</button>
                         <div class="result" id="pdf-img-result" role="status" aria-live="polite"></div>
-                    </aside>
                 </div>
-        </section>
-
-        <section class="view tool-view" id="view-pdf-compress" data-view="pdf-compress" aria-labelledby="title-pdf-compress">
-            <div class="tool-head">
-                <a class="back" href="#home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>כל הכלים</span></a>
-                <div class="tool-heading">
-                    <span class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span>
+            </section>
+            <section class="tool" id="tool-pdf-compress" aria-labelledby="title-pdf-compress">
+                <header class="tool-head">
+                    <span class="tool-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span>
                     <div>
-                        <h2 id="title-pdf-compress" tabindex="-1">דחיסת PDF</h2>
-                        <p>הקטנת נפח הקובץ עם שליטה באיכות.</p>
+                        <h2 id="title-pdf-compress">דחיסת PDF</h2>
+                        <p>הקטנת נפח קובץ ה-PDF.</p>
                     </div>
-                </div>
-            </div>
-            <div class="workspace">
-                    <div class="stage">
+                </header>
+            <div class="tool-body">
                     <div class="drop-zone" id="pdf-compress-drop">
                         <div class="drop-zone-content" id="pdf-compress-drop-content">
                             <div class="drop-zone-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></div>
-                            <div class="drop-zone-text">גרור קובץ PDF לכאן</div>
-                            <div class="drop-zone-hint">להקטנת גודל הקובץ</div>
+                            <div class="drop-zone-text">גרור קובץ PDF</div>
+                            <div class="drop-zone-hint">התוצאה נשמרת כקובץ חדש</div>
                             <button class="drop-zone-browse" type="button">בחירת קובץ</button>
                         </div>
                         <div class="file-preview" id="pdf-compress-preview" style="display: none;">
@@ -444,8 +343,6 @@
                         </div>
                         <input type="file" class="file-input" id="pdf-compress-input" accept=".pdf">
                     </div>
-                    </div>
-                    <aside class="side" aria-label="הגדרות">
                         <div class="options">
                         <div class="option-group">
                             <label for="compress-level">רמת דחיסה</label>
@@ -467,9 +364,9 @@
                         </div>
                         <button class="btn btn-primary" id="pdf-compress-btn" type="button" disabled>דחוס PDF</button>
                         <div class="result" id="pdf-compress-result" role="status" aria-live="polite"></div>
-                    </aside>
                 </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     <footer class="footer">
@@ -500,8 +397,6 @@
     </dialog>
 
     <script src="js/utils.js" defer></script>
-    <script src="js/router.js" defer></script>
-    <script src="js/inbox.js" defer></script>
     <script src="js/media-converter.js" defer></script>
     <script src="js/trim.js" defer></script>
     <script src="js/images-to-pdf.js" defer></script>
