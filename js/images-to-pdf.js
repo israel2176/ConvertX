@@ -36,6 +36,8 @@ function renderImageGrid() {
         const removeBtn = document.createElement('button');
         removeBtn.className = 'remove-btn';
         removeBtn.innerHTML = '×';
+        removeBtn.type = 'button';
+        removeBtn.setAttribute('aria-label', `הסר תמונה ${index + 1}`);
         removeBtn.onclick = (e) => {
             e.stopPropagation();
             removeImage(index);

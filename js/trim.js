@@ -176,7 +176,7 @@ function showTrimError(message) {
     const resultEl = document.getElementById('trim-result');
     resultEl.innerHTML = `
         <p>שגיאה</p>
-        <p style="color: #888;">${message}</p>
+        <p class="msg-detail">${message}</p>
     `;
     resultEl.className = 'result error';
     resultEl.style.display = 'block';

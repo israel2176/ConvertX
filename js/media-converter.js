@@ -39,13 +39,14 @@ async function loadFFmpeg() {
         if (trimConverter) trimConverter.style.display = 'block';
     } catch (error) {
         console.error('Error loading FFmpeg:', error);
-        document.getElementById('ffmpeg-status').innerHTML = `
-            <p style="color: #e94560;">שגיאה בטעינת מנוע ההמרה</p>
-            <p style="color: #888; font-size: 0.9em;">${error.message}</p>
-            <p style="color: #888; font-size: 0.9em; margin-top: 10px;">
-                נסה לרענן את הדף או להשתמש בדפדפן Chrome/Edge
-            </p>
+        const errorHtml = `
+            <p class="msg-error">שגיאה בטעינת מנוע ההמרה</p>
+            <p class="msg-detail">${error.message}</p>
+            <p class="msg-detail">נסה לרענן את הדף או להשתמש בדפדפן Chrome/Edge</p>
         `;
+        document.getElementById('ffmpeg-status').innerHTML = errorHtml;
+        const trimStatus = document.getElementById('trim-ffmpeg-status');
+        if (trimStatus) trimStatus.innerHTML = errorHtml;
     }
 }
 

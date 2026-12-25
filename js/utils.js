@@ -146,7 +146,7 @@ function showError(elementId, message) {
     const resultEl = document.getElementById(elementId);
     resultEl.innerHTML = `
         <p>שגיאה</p>
-        <p style="color: #888;">${message}</p>
+        <p class="msg-detail">${message}</p>
     `;
     resultEl.className = 'result error';
     resultEl.style.display = 'block';
@@ -199,7 +199,7 @@ function showDownloadModal(options) {
         `;
     } else {
         modalStats.innerHTML = `
-            <div class="modal-stat highlight" style="flex: none; min-width: 150px;">
+            <div class="modal-stat highlight solo">
                 <div class="modal-stat-value">${formatFileSize(options.newSize)}</div>
                 <div class="modal-stat-label">גודל הקובץ</div>
             </div>
@@ -207,6 +207,7 @@ function showDownloadModal(options) {
     }
 
     const downloadBtn = document.getElementById('modal-download-btn');
+    downloadBtn.textContent = '↓ הורד קובץ';
     downloadBtn.onclick = () => {
         downloadBlob(options.blob, options.filename);
         closeDownloadModal();
@@ -219,8 +220,9 @@ function showDownloadModal(options) {
         trackFileProcessed(options.newSize);
     }
 
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    if (!modal.open) {
+        modal.showModal();
+    }
 }
 
 /**
@@ -228,12 +230,59 @@ function showDownloadModal(options) {
  */
 function closeDownloadModal() {
     const modal = document.getElementById('download-modal');
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
+    if (modal.open) {
+        modal.close();
+    }
 }
 
-// Close modal on overlay click
+// ============================================
+// THEME
+// ============================================
+
+const THEME_KEY = 'convertx_theme';
+
+/**
+ * Initialize the light / dark theme toggle.
+ * The initial theme is resolved inline in <head> to avoid a flash.
+ */
+function initThemeToggle() {
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const hasSavedTheme = () => {
+        try {
+            return localStorage.getItem(THEME_KEY) !== null;
+        } catch (e) {
+            return false;
+        }
+    };
+
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try {
+                localStorage.setItem(THEME_KEY, next);
+            } catch (e) {
+                console.error('Error saving theme:', e);
+            }
+        });
+    }
+
+    // Follow the system setting until the user picks a theme explicitly
+    media.addEventListener('change', (e) => {
+        if (!hasSavedTheme()) {
+            root.dataset.theme = e.matches ? 'dark' : 'light';
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
+
+    // Native <dialog> handles Escape and focus; this covers a click on the
+    // backdrop in browsers without the closedby attribute.
     const modal = document.getElementById('download-modal');
     if (modal) {
         modal.addEventListener('click', (e) => {
@@ -242,11 +291,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
-    // Close modal on Escape key
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeDownloadModal();
-        }
-    });
 });
